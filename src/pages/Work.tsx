@@ -64,7 +64,7 @@ export function Projects() {
 }
 
 /** Click-to-play YouTube: a light thumbnail until the visitor presses play. */
-function VideoCard({ video }: { video: NonNullable<CaseStudy['video']> }) {
+function VideoCard({ video, site }: { video: NonNullable<CaseStudy['video']>; site?: string }) {
   const [playing, setPlaying] = useState(false);
   const watch = `https://www.youtube.com/watch?v=${video.youtubeId}`;
   return (
@@ -92,7 +92,10 @@ function VideoCard({ video }: { video: NonNullable<CaseStudy['video']> }) {
       </div>
       <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
         <span>{video.caption}</span>
-        <a href={watch} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-olive hover:underline">Watch on YouTube <ArrowUpRight className="h-3.5 w-3.5" /></a>
+        <span className="flex flex-wrap gap-4">
+          {site && <a href={site} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-olive hover:underline">Visit {new URL(site).hostname.replace(/^www\./, '')} <ArrowUpRight className="h-3.5 w-3.5" /></a>}
+          <a href={watch} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-olive hover:underline">Watch on YouTube <ArrowUpRight className="h-3.5 w-3.5" /></a>
+        </span>
       </figcaption>
     </figure>
   );
@@ -108,7 +111,7 @@ export function CaseStudyPage() {
   const group = concept ? projectCases : workCases;
   const next = group[(group.indexOf(c) + 1) % group.length];
   const links = [
-    ...(c.link ? [{ label: 'Visit site', href: c.link }] : []),
+    ...(c.link ? [{ label: `Visit ${new URL(c.link).hostname.replace(/^www\./, '')}`, href: c.link }] : []),
     ...(c.video ? [{ label: 'Watch the video', href: `https://www.youtube.com/watch?v=${c.video.youtubeId}` }] : []),
     ...(c.links ?? []),
   ];
@@ -158,7 +161,7 @@ export function CaseStudyPage() {
         {c.video && (
           <section className="page mt-16" data-ai-section="video">
             <SectionMark n="▶">See it in action</SectionMark>
-            <Reveal className="mt-6 block"><VideoCard video={c.video} /></Reveal>
+            <Reveal className="mt-6 block"><VideoCard video={c.video} site={c.link} /></Reveal>
           </section>
         )}
 
