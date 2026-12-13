@@ -70,6 +70,7 @@ export function Footer() {
           <p className="label mb-3">Reach</p>
           <a href={`mailto:${profile.email}`} className="block text-muted hover:text-ink">{profile.email}</a>
           <a href={profile.linkedin} target="_blank" rel="noreferrer" className="block text-muted hover:text-ink">LinkedIn</a>
+          <a href={profile.instagram} target="_blank" rel="noreferrer" className="block text-muted hover:text-ink">Instagram</a>
           <a href={profile.resume} target="_blank" rel="noreferrer" className="block text-muted hover:text-ink">Resume (PDF)</a>
         </div>
       </div>

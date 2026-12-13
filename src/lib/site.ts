@@ -46,6 +46,7 @@ export function buildSearchIndex(): SearchItem[] {
     { id: 'a-resume', title: 'Open resume (PDF)', hint: 'Robin_Bisht_CV.pdf', group: 'Actions', href: profile.resume, keywords: 'resume cv pdf download' },
     { id: 'a-email', title: 'Email Robin', hint: profile.email, group: 'Actions', href: `mailto:${profile.email}`, keywords: 'email mail write' },
     { id: 'a-linkedin', title: 'LinkedIn', hint: 'linkedin.com/in/robinbisht98', group: 'Actions', href: profile.linkedin, keywords: 'linkedin social profile' },
+    { id: 'a-instagram', title: 'Instagram', hint: profile.instagramHandle, group: 'Actions', href: profile.instagram, keywords: 'instagram social ironman photos training' },
     { id: 'a-whatsapp', title: 'WhatsApp', hint: profile.phone, group: 'Actions', href: `https://wa.me/${profile.phoneRaw}`, keywords: 'whatsapp phone call chat' },
   ];
   caseStudies.forEach((c) =>

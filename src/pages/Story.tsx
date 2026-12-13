@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { ironman, storyChapters } from '@/data/profile';
+import { ArrowRight, ArrowUpRight, Instagram } from 'lucide-react';
+import { ironman, profile, storyChapters } from '@/data/profile';
 import { PageTransition, Reveal, SectionMark } from '@/components/ui';
 
 export default function Story() {
@@ -20,9 +20,24 @@ export default function Story() {
               The finish line was <em className="text-marigold">never</em> the point.
             </h1>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-paper/70">
-              I recently finished an Ironman. Swim, bike and a full marathon, back to back, in one day. It is the most honest test I know: no shortcuts, no one to hand the work to, and every hour of preparation shows up on race day. Product work is the same.
+              I recently finished an <strong className="font-medium text-paper">IRONMAN 70.3</strong>: a 1.9 km swim, 90 km bike and a half marathon, back to back, in one day. 113 km in all. It is the most honest test I know: no shortcuts, no one to hand the work to, and every hour of preparation shows up on race day. Product work is the same.
             </p>
+            <a href={profile.instagram} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full border border-paper/25 px-5 py-2.5 text-sm transition-colors hover:border-paper hover:bg-paper hover:text-ink">
+              <Instagram className="h-4 w-4" /> Follow the training on Instagram · {profile.instagramHandle} <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </Reveal>
+
+          {ironman.photo && (
+            <Reveal className="mt-14 block">
+              <figure className="overflow-hidden rounded-3xl border border-paper/15">
+                <img src={ironman.photo} alt={ironman.photoAlt} loading="lazy" className="max-h-[80vh] w-full object-cover" />
+                <figcaption className="flex flex-wrap items-center justify-between gap-2 px-5 py-4 text-sm text-paper/65">
+                  <span>{ironman.race}{ironman.date ? ` · ${ironman.date}` : ''}</span>
+                  <a href={profile.instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-paper">More on Instagram <ArrowUpRight className="h-3.5 w-3.5" /></a>
+                </figcaption>
+              </figure>
+            </Reveal>
+          )}
 
           <div className="mt-14 grid gap-3 sm:grid-cols-3">
             {ironman.legs.map((l, i) => (
@@ -68,7 +83,7 @@ export default function Story() {
                 <p className="label">Chapter {storyChapters.length + 1}</p>
                 <h2 className="mt-2 font-serif text-4xl">What the race taught me about product</h2>
                 <ul className="mt-5 space-y-3 text-lg leading-relaxed text-muted">
-                  <li><strong className="text-ink">Pace beats panic.</strong> The plan you make in training is the one that carries you at kilometre 150.</li>
+                  <li><strong className="text-ink">Pace beats panic.</strong> The plan you make in training is the one that carries you at kilometre 80.</li>
                   <li><strong className="text-ink">Transitions matter.</strong> Races are lost between the legs, like products are lost between teams.</li>
                   <li><strong className="text-ink">Finish, then improve.</strong> Shipping and learning beats a perfect plan that never starts.</li>
                 </ul>

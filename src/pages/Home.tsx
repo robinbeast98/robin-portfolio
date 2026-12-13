@@ -169,7 +169,7 @@ export default function Home() {
               <div>
                 <p className="label !text-paper/60">The story</p>
                 <h2 className="display mt-5 text-5xl sm:text-6xl">From the uniform <br />to the <em className="text-marigold">finish line.</em></h2>
-                <p className="mt-5 max-w-md text-paper/70">Soldier, gym owner, campaign strategist, founder, product manager, and now an Ironman finisher.</p>
+                <p className="mt-5 max-w-md text-paper/70">Soldier, gym owner, campaign strategist, founder, product manager, and now an IRONMAN 70.3 finisher.</p>
               </div>
               <div className="grid grid-cols-3 gap-3">
                 {ironman.legs.map((l) => (

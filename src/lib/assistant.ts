@@ -32,7 +32,7 @@ ${principles.map((p) => `- ${p.title}: ${p.body}`).join('\n')}
 Skills: ${skills.join(', ')}
 Tools: ${tools.join(', ')}
 Education: ${education.map((e) => `${e.title} (${e.org})`).join('; ')}
-Personal: recently finished an Ironman triathlon${ironman.race ? ` (${ironman.race}${ironman.date ? `, ${ironman.date}` : ''}${ironman.finishTime ? `, ${ironman.finishTime}` : ''})` : ''}. Story page: /story.`;
+Personal: recently finished an IRONMAN 70.3 triathlon (1.9 km swim, 90 km bike, 21.1 km run; Instagram ${profile.instagramHandle})${ironman.race ? ` (${ironman.race}${ironman.date ? `, ${ironman.date}` : ''}${ironman.finishTime ? `, ${ironman.finishTime}` : ''})` : ''}. Story page: /story.`;
 }
 
 export const SYSTEM_PROMPT = `You are the assistant on Robin Bisht's product management portfolio. You know everything on the site and can move the visitor around it.
@@ -148,7 +148,7 @@ const LOCAL: { match: RegExp; text: string; path?: string; section?: string; lab
   { match: /\b(ai|ml|machine|yolo|vision|wms|warehouse)\b/i, text: 'Robin led product and go-to-market for an **AI/ML warehouse system** at BharatGodam: a YOLOv5 model trained on 100,000+ images, now live in 5 enterprise warehouses.', path: '/work/ai-warehouse-management', section: 'metrics', label: 'Live in 5 enterprise warehouses' },
   { match: /\b(farmer|agri|fpo|trader|marketplace|booking|nbfc|loan)\b/i, text: 'He launched a warehouse booking marketplace that onboarded **5,000+ farmers**, 50+ traders and 10+ FPOs, plus NBFC partnerships for post-harvest loans.', path: '/work/warehouse-booking-platform', section: 'metrics', label: '5,000+ farmers onboarded' },
   { match: /\b(veda|d2c|brand|revenue|supplement|wellness|founder|cogs)\b/i, text: 'He co-founded Fit By Veda and grew it from **₹1 lakh to ₹1 crore+** a year, guided by 1,000+ customer consultations, while cutting COGS from ~40% to 25%.', path: '/work/fit-by-veda', section: 'metrics', label: '₹1 lakh to ₹1 crore+' },
-  { match: /\b(ironman|triathlon|run|story|personal|hobby)\b/i, text: 'Robin recently finished an **Ironman**: swim, bike and a full marathon in one day. The story page covers that and the road from soldier to PM.', path: '/story', section: 'ironman', label: 'Soldier to Ironman' },
+  { match: /\b(ironman|triathlon|run|story|personal|hobby)\b/i, text: 'Robin recently finished an **IRONMAN 70.3**: a 1.9 km swim, 90 km bike and a half marathon in one day. The story page covers that and the road from soldier to PM.', path: '/story', section: 'ironman', label: 'Soldier to Ironman' },
   { match: /\b(army|military|soldier|veteran|kashmir)\b/i, text: 'He served **6 years in the Indian Army**, including 2 in counter-insurgency operations in Jammu & Kashmir, and played three sports for his Regiment.', path: '/journey', section: 'timeline', label: '6 years, Indian Army' },
   { match: /\b(process|how|work|framework|approach|discovery|roadmap)\b/i, text: 'He works discovery-first: recon before building, commander’s intent instead of task lists, and unit economics treated as product decisions.', path: '/how-i-work', section: 'principles', label: 'Recon before you build' },
   { match: /\b(skill|tool|jira|figma|notion|analytics)\b/i, text: 'Core skills: product discovery, roadmapping, GTM, product analytics and AI product management. Tools include Jira, Notion, Figma, Miro and Google Analytics.', path: '/how-i-work', section: 'toolkit', label: 'Skills & toolkit' },

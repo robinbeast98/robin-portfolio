@@ -15,6 +15,8 @@ export const profile = {
   phone: '+91 78957 61500',
   phoneRaw: '917895761500',
   linkedin: 'https://www.linkedin.com/in/robinbisht98/',
+  instagram: 'https://www.instagram.com/robbinbeast/',
+  instagramHandle: '@robbinbeast',
   resume: '/Robin_Bisht_CV.pdf',
   summary:
     'Army veteran, founder and product builder with 10+ years across fitness, wellness and technology. I have run 1,000+ customer consultations to find what users actually need, scaled a health brand from ₹1 lakh to ₹1 crore+ a year, and led a cross-functional team to launch an AI/ML warehouse platform now running in enterprise warehouses.',
@@ -410,14 +412,17 @@ export const education = [
  * finish time) - the page shows them as soon as they are set.
  */
 export const ironman = {
-  race: '', // e.g. 'IRONMAN 70.3 Goa' - left blank until confirmed
+  race: 'IRONMAN 70.3',
   date: '', // e.g. 'November 2025'
   finishTime: '', // e.g. '6:42:10'
-  // Full-distance Ironman. If the race was a 70.3, change to 1.9 km / 90 km / 21.1 km.
+  /** Race photo: put the file in public/ (e.g. public/ironman.jpg) and set '/ironman.jpg'. */
+  photo: '',
+  photoAlt: 'Robin Bisht racing IRONMAN 70.3',
+  // IRONMAN 70.3: 70.3 miles (113 km) in one day.
   legs: [
-    { sport: 'Swim', distance: '3.8 km', note: 'Open water. The hardest leg to train for, and the one that taught patience.' },
-    { sport: 'Bike', distance: '180 km', note: 'Hours alone with your own pacing plan. Discipline over adrenaline.' },
-    { sport: 'Run', distance: '42.2 km', note: 'A full marathon on tired legs. This is where the Army years show up.' },
+    { sport: 'Swim', distance: '1.9 km', note: 'Open water. The hardest leg to train for, and the one that taught patience.' },
+    { sport: 'Bike', distance: '90 km', note: 'Hours alone with your own pacing plan. Discipline over adrenaline.' },
+    { sport: 'Run', distance: '21.1 km', note: 'A half marathon on tired legs. This is where the Army years show up.' },
   ],
 };
 
