@@ -71,7 +71,7 @@ export function Footer() {
           <a href={`mailto:${profile.email}`} className="block text-muted hover:text-ink">{profile.email}</a>
           <a href={profile.linkedin} target="_blank" rel="noreferrer" className="block text-muted hover:text-ink">LinkedIn</a>
           <a href={profile.instagram} target="_blank" rel="noreferrer" className="block text-muted hover:text-ink">Instagram</a>
-          <a href={profile.resume} target="_blank" rel="noreferrer" className="block text-muted hover:text-ink">Resume (PDF)</a>
+          <a href={profile.resume} data-resume target="_blank" rel="noreferrer" className="block text-muted hover:text-ink">Resume (PDF)</a>
         </div>
       </div>
       <div className="page mt-10 flex flex-wrap justify-between gap-2 label">

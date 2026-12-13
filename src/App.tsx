@@ -5,6 +5,7 @@ import { Footer, Nav } from '@/components/Chrome';
 import { TabBar } from '@/components/TabBar';
 import { Spotlight, useSpotlight } from '@/components/Spotlight';
 import { Assistant } from '@/components/Assistant';
+import { ResumeViewer } from '@/components/ResumeViewer';
 import Home from '@/pages/Home';
 
 const Work = lazy(() => import('@/pages/Work').then((m) => ({ default: m.Work })));
@@ -62,6 +63,7 @@ export default function App() {
       <TabBar />
       <Spotlight open={open} onClose={() => setOpen(false)} onAsk={setAsk} />
       <Assistant pending={ask} onPendingDone={() => setAsk(null)} />
+      <ResumeViewer />
     </div>
   );
 }

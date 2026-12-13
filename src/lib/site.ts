@@ -43,7 +43,7 @@ export function buildSearchIndex(): SearchItem[] {
     { id: 'p-journey', title: 'Journey', hint: 'Army → founder → PM', group: 'Pages', path: '/journey', keywords: 'experience career timeline education resume cv' },
     { id: 'p-story', title: 'Story', hint: 'Soldier to Ironman', group: 'Pages', path: '/story', keywords: 'story ironman triathlon army personal about life' },
     { id: 'p-contact', title: 'Contact', hint: 'Write to Robin', group: 'Pages', path: '/contact', keywords: 'contact email hire message reach' },
-    { id: 'a-resume', title: 'Open resume (PDF)', hint: 'Robin_Bisht_CV.pdf', group: 'Actions', href: profile.resume, keywords: 'resume cv pdf download' },
+    { id: 'a-resume', title: 'View resume', hint: 'Preview, open or download the PDF', group: 'Actions', href: profile.resume, keywords: 'resume cv pdf download' },
     { id: 'a-email', title: 'Email Robin', hint: profile.email, group: 'Actions', href: `mailto:${profile.email}`, keywords: 'email mail write' },
     { id: 'a-linkedin', title: 'LinkedIn', hint: 'linkedin.com/in/robinbisht98', group: 'Actions', href: profile.linkedin, keywords: 'linkedin social profile' },
     { id: 'a-instagram', title: 'Instagram', hint: profile.instagramHandle, group: 'Actions', href: profile.instagram, keywords: 'instagram social ironman photos training' },

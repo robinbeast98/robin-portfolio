@@ -7,6 +7,7 @@ export default function Story() {
   const facts = [
     ironman.race && { k: 'Race', v: ironman.race },
     ironman.date && { k: 'Date', v: ironman.date },
+    ironman.venue && { k: 'Venue', v: ironman.venue },
     ironman.finishTime && { k: 'Finish', v: ironman.finishTime },
   ].filter(Boolean) as { k: string; v: string }[];
 
@@ -14,30 +15,32 @@ export default function Story() {
     <PageTransition>
       <section className="bg-ink pb-20 pt-16 text-paper sm:pt-24" data-ai-section="ironman">
         <div className="page">
-          <Reveal>
-            <p className="label !text-paper/60">The story · Soldier to Ironman</p>
-            <h1 className="display mt-6 max-w-5xl text-6xl sm:text-8xl">
-              The finish line was <em className="text-marigold">never</em> the point.
-            </h1>
-            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-paper/70">
-              I recently finished an <strong className="font-medium text-paper">IRONMAN 70.3</strong>: a 1.9 km swim, 90 km bike and a half marathon, back to back, in one day. 113 km in all. It is the most honest test I know: no shortcuts, no one to hand the work to, and every hour of preparation shows up on race day. Product work is the same.
-            </p>
-            <a href={profile.instagram} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full border border-paper/25 px-5 py-2.5 text-sm transition-colors hover:border-paper hover:bg-paper hover:text-ink">
-              <Instagram className="h-4 w-4" /> Follow the training on Instagram · {profile.instagramHandle} <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-          </Reveal>
-
-          {ironman.photo && (
-            <Reveal className="mt-14 block">
-              <figure className="overflow-hidden rounded-3xl border border-paper/15">
-                <img src={ironman.photo} alt={ironman.photoAlt} loading="lazy" className="max-h-[80vh] w-full object-cover" />
-                <figcaption className="flex flex-wrap items-center justify-between gap-2 px-5 py-4 text-sm text-paper/65">
-                  <span>{ironman.race}{ironman.date ? ` · ${ironman.date}` : ''}</span>
-                  <a href={profile.instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-paper">More on Instagram <ArrowUpRight className="h-3.5 w-3.5" /></a>
-                </figcaption>
-              </figure>
+          <div className={ironman.photo ? 'grid items-center gap-12 lg:grid-cols-[1.35fr_1fr]' : ''}>
+            <Reveal>
+              <p className="label !text-paper/60">The story · Soldier to Ironman</p>
+              <h1 className="display mt-6 max-w-5xl text-6xl sm:text-7xl xl:text-8xl">
+                The finish line was <em className="text-marigold">never</em> the point.
+              </h1>
+              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-paper/70">
+                I recently finished <strong className="font-medium text-paper">IRONMAN 70.3 Goa</strong> on {ironman.date}: a 1.9 km swim, 90 km bike and a half marathon, back to back, in one day. 113 km in all. It is the most honest test I know: no shortcuts, no one to hand the work to, and every hour of preparation shows up on race day. Product work is the same.
+              </p>
+              <a href={profile.instagram} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full border border-paper/25 px-5 py-2.5 text-sm transition-colors hover:border-paper hover:bg-paper hover:text-ink">
+                <Instagram className="h-4 w-4" /> Follow the training on Instagram · {profile.instagramHandle} <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
             </Reveal>
-          )}
+
+            {ironman.photo && (
+              <Reveal delay={0.1} className="block">
+                <figure className="mx-auto max-w-sm overflow-hidden rounded-3xl border border-paper/15 bg-paper/5 lg:max-w-none">
+                  <img src={ironman.photo} alt={ironman.photoAlt} width={720} height={1280} className="aspect-[9/14] w-full object-cover object-top" />
+                  <figcaption className="flex flex-wrap items-center justify-between gap-2 px-5 py-4 text-sm text-paper/65">
+                    <span>Finisher · {ironman.date}{ironman.venue ? ` · ${ironman.venue}` : ''}</span>
+                    <a href={profile.instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-paper">More on Instagram <ArrowUpRight className="h-3.5 w-3.5" /></a>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            )}
+          </div>
 
           <div className="mt-14 grid gap-3 sm:grid-cols-3">
             {ironman.legs.map((l, i) => (

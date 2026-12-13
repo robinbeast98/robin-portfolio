@@ -1,3 +1,4 @@
+import { openResume } from '@/components/ResumeViewer';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
@@ -44,7 +45,8 @@ export function Spotlight({ open, onClose, onAsk }: { open: boolean; onClose: ()
   const choose = (item?: SearchItem) => {
     onClose();
     if (!item) return onAsk(q.trim());
-    if (item.href) window.open(item.href, item.href.startsWith('mailto') ? '_self' : '_blank');
+    if (item.id === 'a-resume') openResume();
+    else if (item.href) window.open(item.href, item.href.startsWith('mailto') ? '_self' : '_blank');
     else if (item.path) navigate(item.path);
   };
 

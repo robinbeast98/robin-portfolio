@@ -86,7 +86,7 @@ export default function Contact() {
               </button>
               <a href={`https://wa.me/${profile.phoneRaw}`} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-line px-4 py-3.5 text-sm transition-colors hover:border-ink"><MessageCircle className="h-4 w-4 text-muted" />WhatsApp · {profile.phone}</a>
               <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-line px-4 py-3.5 text-sm transition-colors hover:border-ink"><Linkedin className="h-4 w-4 text-muted" />LinkedIn</a>
-              <a href={profile.resume} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-line px-4 py-3.5 text-sm transition-colors hover:border-ink"><FileText className="h-4 w-4 text-muted" />Resume (PDF)</a>
+              <a href={profile.resume} data-resume target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-line px-4 py-3.5 text-sm transition-colors hover:border-ink"><FileText className="h-4 w-4 text-muted" />Resume (PDF)</a>
             </div>
           </div>
           <div className="card p-6">

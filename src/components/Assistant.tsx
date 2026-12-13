@@ -136,7 +136,7 @@ export function Assistant({ pending, onPendingDone }: { pending: string | null; 
                         <a href={`mailto:${profile.email}`} className="chip hover:text-ink"><Mail className="h-3 w-3" />Email</a>
                         <a href={`https://wa.me/${profile.phoneRaw}`} target="_blank" rel="noreferrer" className="chip hover:text-ink"><MessageCircle className="h-3 w-3" />WhatsApp</a>
                         <a href={profile.linkedin} target="_blank" rel="noreferrer" className="chip hover:text-ink"><Linkedin className="h-3 w-3" />LinkedIn</a>
-                        <a href={profile.resume} target="_blank" rel="noreferrer" className="chip hover:text-ink"><FileText className="h-3 w-3" />Resume</a>
+                        <a href={profile.resume} data-resume target="_blank" rel="noreferrer" className="chip hover:text-ink"><FileText className="h-3 w-3" />Resume</a>
                       </div>
                     )}
                   </div>

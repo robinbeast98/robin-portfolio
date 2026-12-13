@@ -17,7 +17,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/robinbisht98/',
   instagram: 'https://www.instagram.com/robbinbeast/',
   instagramHandle: '@robbinbeast',
-  resume: '/Robin_Bisht_CV.pdf',
+  resume: '/Robin_Bisht_Resume.pdf',
   summary:
     'Army veteran, founder and product builder with 10+ years across fitness, wellness and technology. I have run 1,000+ customer consultations to find what users actually need, scaled a health brand from ₹1 lakh to ₹1 crore+ a year, and led a cross-functional team to launch an AI/ML warehouse platform now running in enterprise warehouses.',
   lookingFor: 'Product Manager / Associate PM roles in AI, agritech, consumer health and marketplace products.',
@@ -410,12 +410,13 @@ export const education = [
  * finish time) - the page shows them as soon as they are set.
  */
 export const ironman = {
-  race: 'IRONMAN 70.3',
-  date: '', // e.g. 'November 2025'
+  race: 'IRONMAN 70.3 Goa',
+  date: '1 November 2026',
+  venue: 'Miramar, Goa',
   finishTime: '', // e.g. '6:42:10'
   /** Race photo: put the file in public/ (e.g. public/ironman.jpg) and set '/ironman.jpg'. */
-  photo: '',
-  photoAlt: 'Robin Bisht racing IRONMAN 70.3',
+  photo: '/ironman-70-3-goa.webp',
+  photoAlt: 'Robin Bisht at the IRONMAN 70.3 Goa finisher wall with his medal and finisher towel, 1 November 2026',
   // IRONMAN 70.3: 70.3 miles (113 km) in one day.
   legs: [
     { sport: 'Swim', distance: '1.9 km', note: 'Open water. The hardest leg to train for, and the one that taught patience.' },

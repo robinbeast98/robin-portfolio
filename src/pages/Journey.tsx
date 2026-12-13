@@ -38,7 +38,7 @@ export default function Journey() {
             </div>
           ))}
         </div>
-        <a href={profile.resume} target="_blank" rel="noreferrer" className="btn-ghost mt-8"><FileText className="h-4 w-4" />Open the full resume</a>
+        <a href={profile.resume} data-resume target="_blank" rel="noreferrer" className="btn-ghost mt-8"><FileText className="h-4 w-4" />Open the full resume</a>
       </section>
     </PageTransition>
   );

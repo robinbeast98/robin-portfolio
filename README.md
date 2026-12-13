@@ -35,3 +35,11 @@ Import the repo; the framework is detected as Vite. Set these environment variab
 - `ALLOWED_ORIGINS`: comma-separated custom domains allowed to call `/api/chat`. `robin*.vercel.app` and localhost are always allowed.
 
 EmailJS template variables: `name`, `email`, `company`, `topic`, `subject`, `message`, `timestamp`, `to_email`.
+
+## Updating the resume
+
+Replace `public/Robin_Bisht_Resume.pdf`, then regenerate the in-site preview image:
+
+```bash
+pdftoppm -r 220 -png public/Robin_Bisht_Resume.pdf /tmp/cv && python3 -c "from PIL import Image; im=Image.open('/tmp/cv-1.png').convert('RGB'); im.thumbnail((1700,99999)); im.save('public/resume/page-1.webp','WEBP',quality=88)"
+```

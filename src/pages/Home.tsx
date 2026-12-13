@@ -104,7 +104,7 @@ export default function Home() {
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link to="/work" className="btn-ink">See the work <ArrowRight className="h-4 w-4" /></Link>
-            <a href={profile.resume} target="_blank" rel="noreferrer" className="btn-ghost"><FileText className="h-4 w-4" />Resume</a>
+            <a href={profile.resume} data-resume target="_blank" rel="noreferrer" className="btn-ghost"><FileText className="h-4 w-4" />Resume</a>
           </div>
         </Reveal>
         <Reveal delay={0.15}>
