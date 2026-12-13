@@ -1,28 +1,14 @@
-import { useState } from 'react';
-import { ArrowUpRight, Check, Copy, FileText, Instagram, Linkedin, Mail, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react';
 import { profile } from '@/data/profile';
-import { PageIntro, PageTransition, Reveal, SectionMark } from '@/components/ui';
+import { PageIntro, PageTransition, Reveal } from '@/components/ui';
 
 const WHATSAPP_TEXT = encodeURIComponent('Hi Robin, I came across your portfolio and would like to talk.');
 
 export default function Contact() {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch { /* clipboard blocked: the mailto link still works */ }
-  };
 
   const primary = [
     { href: `https://wa.me/${profile.phoneRaw}?text=${WHATSAPP_TEXT}`, icon: MessageCircle, title: 'Chat on WhatsApp', sub: profile.phone, note: 'Fastest reply', external: true },
     { href: `mailto:${profile.email}?subject=${encodeURIComponent('Hello from your portfolio')}`, icon: Mail, title: 'Write an email', sub: profile.email, note: 'Opens your mail app', external: false },
-  ];
-  const secondary = [
-    { href: `tel:+${profile.phoneRaw}`, icon: Phone, label: `Call · ${profile.phone}`, external: false },
-    { href: profile.linkedin, icon: Linkedin, label: 'LinkedIn', external: true },
-    { href: profile.instagram, icon: Instagram, label: `Instagram · ${profile.instagramHandle}`, external: true },
   ];
 
   return (
@@ -46,26 +32,9 @@ export default function Contact() {
               </a>
             </Reveal>
           ))}
-          <Reveal delay={0.12}>
-            <button onClick={copy} className="flex w-full items-center justify-between rounded-xl border border-line px-4 py-3.5 text-left text-sm transition-colors hover:border-ink">
-              <span className="flex items-center gap-3"><Mail className="h-4 w-4 text-muted" />{copied ? 'Email copied' : `Copy email · ${profile.email}`}</span>
-              {copied ? <Check className="h-4 w-4 text-olive" /> : <Copy className="h-4 w-4 text-muted" />}
-            </button>
-          </Reveal>
         </section>
 
-        <aside className="space-y-8">
-          <div>
-            <SectionMark>Elsewhere</SectionMark>
-            <div className="mt-5 space-y-2">
-              {secondary.map((s) => (
-                <a key={s.label} href={s.href} {...(s.external ? { target: '_blank', rel: 'noreferrer' } : {})} className="flex items-center gap-3 rounded-xl border border-line px-4 py-3.5 text-sm transition-colors hover:border-ink">
-                  <s.icon className="h-4 w-4 text-muted" />{s.label}
-                </a>
-              ))}
-              <a href={profile.resume} data-resume target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-line px-4 py-3.5 text-sm transition-colors hover:border-ink"><FileText className="h-4 w-4 text-muted" />Resume (PDF)</a>
-            </div>
-          </div>
+        <aside>
           <div className="card p-6">
             <p className="label">Looking for</p>
             <p className="mt-3 font-serif text-2xl leading-snug">{profile.lookingFor}</p>
