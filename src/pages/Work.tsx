@@ -4,39 +4,56 @@ import { caseStudies } from '@/data/profile';
 import { PageIntro, PageTransition, Reveal, SectionMark } from '@/components/ui';
 import NotFound from './NotFound';
 
+const GROUPS = [
+  { kind: 'concept', title: 'Product case studies & prototypes · 2026', note: 'Research, PRDs, prioritisation and working prototypes' },
+  { kind: 'shipped', title: 'Shipped & scaled', note: 'In production, with real outcomes' },
+] as const;
+
 export function Work() {
   return (
     <PageTransition>
       <PageIntro kicker="Work · Case studies" title={<>Products I’ve <em className="text-olive">owned</em>, end to end.</>}>
-        Each one is written like a product review: the problem, who it was for, the calls I made and what happened.
+        Shipped products and product case studies, each written like a product review: the problem, who it was for, the calls I made and how success is measured.
       </PageIntro>
       <section className="page" data-ai-section="cases">
-        <ul className="border-t border-line">
-          {caseStudies.map((c, i) => (
-            <Reveal key={c.slug} delay={i * 0.05}>
-              <li className="border-b border-line">
-                <Link to={`/work/${c.slug}`} className="group grid items-center gap-4 py-8 sm:grid-cols-[60px_1fr_auto] sm:gap-8">
-                  <span className="font-mono text-sm text-marigold">{String(i + 1).padStart(2, '0')}</span>
-                  <div>
-                    <p className="label">{c.org.split(' (')[0]} · {c.period}</p>
-                    <h2 className="mt-2 font-serif text-3xl leading-tight transition-colors group-hover:text-olive sm:text-[2.6rem]">{c.title}</h2>
-                    <p className="mt-2 max-w-2xl text-sm text-muted">{c.oneLiner}</p>
-                    <div className="mt-4 flex flex-wrap gap-1.5">{c.tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>
-                  </div>
-                  <div className="flex items-center gap-6 sm:flex-col sm:items-end">
-                    <div className="sm:text-right">
-                      <p className="font-serif text-3xl">{c.metrics[0].value}</p>
-                      <p className="text-xs text-muted">{c.metrics[0].label}</p>
-                    </div>
-                    <span className="grid h-11 w-11 place-items-center rounded-full border border-line transition-all group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
-                      <ArrowRight className="h-4 w-4" />
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            </Reveal>
-          ))}
-        </ul>
+        {GROUPS.map((g) => {
+          const list = caseStudies.filter((c) => (c.kind ?? 'shipped') === g.kind);
+          if (!list.length) return null;
+          return (
+            <div key={g.kind} className="mb-16 last:mb-0">
+              <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="label !text-ink">{g.title}</h2>
+                <p className="text-xs text-muted">{g.note}</p>
+              </div>
+              <ul className="border-t border-line">
+                {list.map((c, i) => (
+                  <Reveal key={c.slug} delay={i * 0.05}>
+                    <li className="border-b border-line">
+                      <Link to={`/work/${c.slug}`} className="group grid items-center gap-4 py-8 sm:grid-cols-[60px_1fr_auto] sm:gap-8">
+                        <span className="font-mono text-sm text-marigold">{String(caseStudies.indexOf(c) + 1).padStart(2, '0')}</span>
+                        <div>
+                          <p className="label">{c.org.split(' (')[0]} · {c.period}</p>
+                          <h3 className="mt-2 font-serif text-3xl leading-tight transition-colors group-hover:text-olive sm:text-[2.6rem]">{c.title}</h3>
+                          <p className="mt-2 max-w-2xl text-sm text-muted">{c.oneLiner}</p>
+                          <div className="mt-4 flex flex-wrap gap-1.5">{c.tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>
+                        </div>
+                        <div className="flex items-center gap-6 sm:flex-col sm:items-end">
+                          <div className="max-w-[12rem] sm:text-right">
+                            <p className="font-serif text-3xl">{c.metrics[0].value}</p>
+                            <p className="text-xs text-muted">{c.metrics[0].label}</p>
+                          </div>
+                          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line transition-all group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
+                            <ArrowRight className="h-4 w-4" />
+                          </span>
+                        </div>
+                      </Link>
+                    </li>
+                  </Reveal>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </section>
     </PageTransition>
   );
@@ -48,6 +65,8 @@ export function CaseStudyPage() {
   if (idx < 0) return <NotFound />;
   const c = caseStudies[idx];
   const next = caseStudies[(idx + 1) % caseStudies.length];
+  const concept = c.kind === 'concept';
+  const links = [...(c.link ? [{ label: 'Visit site', href: c.link }] : []), ...(c.links ?? [])];
 
   return (
     <PageTransition>
@@ -60,15 +79,23 @@ export function CaseStudyPage() {
           </Reveal>
           <Reveal delay={0.1}>
             <dl className="mt-10 grid grid-cols-2 gap-6 border-y border-line py-6 text-sm md:grid-cols-4">
-              <div><dt className="label">Company</dt><dd className="mt-1.5">{c.org}</dd></div>
+              <div><dt className="label">{concept ? 'Project' : 'Company'}</dt><dd className="mt-1.5">{c.org}</dd></div>
               <div><dt className="label">My role</dt><dd className="mt-1.5">{c.role}</dd></div>
               <div><dt className="label">Timeline</dt><dd className="mt-1.5">{c.period}</dd></div>
               <div>
                 <dt className="label">Focus</dt>
                 <dd className="mt-1.5">{c.tags.slice(0, 2).join(' · ')}</dd>
-                {c.link && <a href={c.link} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 text-olive hover:underline">Visit site <ArrowUpRight className="h-3.5 w-3.5" /></a>}
               </div>
             </dl>
+            {links.length > 0 && (
+              <div className="mt-6 flex flex-wrap gap-3">
+                {links.map((l, i) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className={i === 0 ? 'btn-ink' : 'btn-ghost'}>
+                    {l.label} <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
+            )}
           </Reveal>
         </header>
 
@@ -125,7 +152,7 @@ export function CaseStudyPage() {
                 ))}
               </div>
               <div className="mt-8">
-                <p className="label">What we shipped</p>
+                <p className="label">{concept ? 'What I produced' : 'What we shipped'}</p>
                 <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                   {c.shipped.map((s) => <li key={s} className="rounded-xl border border-line px-4 py-3 text-sm">{s}</li>)}
                 </ul>
@@ -133,12 +160,25 @@ export function CaseStudyPage() {
             </section>
 
             <section id="outcomes" data-ai-section="outcomes" className="scroll-mt-24">
-              <SectionMark n="04">Outcomes</SectionMark>
+              <SectionMark n="04">{concept ? 'How success is measured' : 'Outcomes'}</SectionMark>
               <ul className="mt-6 space-y-3">
                 {c.outcomes.map((o) => (
-                  <Reveal key={o}><li className="flex gap-3 text-lg"><span className="text-olive">✓</span>{o}</li></Reveal>
+                  <Reveal key={o}><li className="flex gap-3 text-lg"><span className={concept ? 'text-marigold' : 'text-olive'}>{concept ? '→' : '✓'}</span>{o}</li></Reveal>
                 ))}
               </ul>
+              {c.risks && (
+                <div className="mt-10">
+                  <p className="label">Risks & how the design handles them</p>
+                  <div className="mt-3 overflow-hidden rounded-2xl border border-line">
+                    {c.risks.map((r, i) => (
+                      <div key={r.risk} className={`grid gap-1 bg-card p-4 text-sm sm:grid-cols-2 sm:gap-6 ${i ? 'border-t border-line' : ''}`}>
+                        <p className="font-medium">{r.risk}</p>
+                        <p className="text-muted">{r.mitigation}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
               <Reveal>
                 <blockquote className="mt-12 border-l-2 border-marigold pl-6">
                   <p className="label">What I took away</p>

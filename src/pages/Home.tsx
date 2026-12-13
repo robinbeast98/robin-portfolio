@@ -7,7 +7,7 @@ import { ArrowLink, PageTransition, Reveal, SectionMark } from '@/components/ui'
 
 /** The hero's signature: a product brief that cycles through Robin's work. */
 function LiveBrief() {
-  const briefs = caseStudies.slice(0, 3);
+  const briefs = caseStudies.filter((c) => c.kind !== 'concept').slice(0, 3);
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -107,7 +107,7 @@ export default function Home() {
             <Reveal key={c.slug} delay={i * 0.08}>
               <Link to={`/work/${c.slug}`} className="card group flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink">
                 <div className="flex items-center justify-between">
-                  <span className="label">{c.period.split(' – ')[0]}</span>
+                  <span className="label">{c.org.split(' ·')[0].split(' (')[0]} · {c.period.split(' ·')[0].split(' – ')[0]}</span>
                   <span className={`h-2 w-2 rounded-full ${c.accent === 'olive' ? 'bg-olive' : 'bg-marigold'}`} />
                 </div>
                 <h3 className="mt-8 font-serif text-[1.9rem] leading-[1.05]">{c.title}</h3>

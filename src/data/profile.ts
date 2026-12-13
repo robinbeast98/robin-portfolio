@@ -40,6 +40,12 @@ export interface CaseStudy {
   role: string;
   period: string;
   link?: string;
+  /** shipped = in production with real outcomes; concept = PRD / prototype / pre-launch work. */
+  kind?: 'shipped' | 'concept';
+  /** Extra links (prototype, live app). */
+  links?: { label: string; href: string }[];
+  /** Risks and how the design reduces them (concept work). */
+  risks?: { risk: string; mitigation: string }[];
   oneLiner: string;
   tags: string[];
   accent: 'olive' | 'marigold';
@@ -54,6 +60,169 @@ export interface CaseStudy {
 }
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'mockmate',
+    title: 'The right person to practise with',
+    org: 'MockMate',
+    role: 'Co-Founder & CMO',
+    period: '2026 · Buildathon, pre-launch',
+    kind: 'concept',
+    links: [{ label: 'Open the live app', href: 'https://mockmate-one-xi.vercel.app/' }],
+    oneLiner: 'A mock-interview marketplace for software engineers: match on need, book a real slot, practise, leave with a 3-step action plan.',
+    tags: ['Marketplace', '0 → 1', 'Pricing', 'GTM'],
+    accent: 'olive',
+    metrics: [
+      { value: '₹499', label: 'verified senior mock, the core revenue line' },
+      { value: '9', label: 'weighted signals in the match engine' },
+      { value: '≈ ₹124', label: 'modelled contribution per paid session' },
+      { value: '₹10 L', label: 'raise to prove the loop in the real market' },
+    ],
+    problem:
+      'Engineers can find interview questions anywhere. What they cannot find is the right person to practise with: someone at the right level, for the right round, before the interview date, who gives feedback they can act on.',
+    users: ['Software / IT candidates, final year to ~7 years', 'Primary persona: a 2.5-year backend engineer aiming one level up, system design round in 7 days', 'Senior engineers who interview for payout, credits and reputation'],
+    discovery: [
+      'Early user research pointed to one pattern: relevance and reliability matter more than more question banks.',
+      'Candidates care whether the interviewer can judge their target role, and some explicitly want someone one or two levels more senior.',
+      'Back-and-forth scheduling can take days, and cancellations or no-shows wipe out the value of a mock.',
+      'Users want to know what to do next, not just get a score. Findings are labelled directional, not statistically representative.',
+      'Checked the alternatives (communities and DMs, Pramp/Exponent, InterviewBit, paid expert mocks): the category exists, so the wedge is better transaction quality, not being first.',
+    ],
+    decisions: [
+      { call: 'Start from the interview need, not a generic profile', why: 'Target role, round, stack, seniority and date become the ranking input, so the product filters before the user books.' },
+      { call: 'Configurable, explainable matching', why: 'Interview type 25%, role 20%, seniority 15%, capability 15%, stack 10% and smaller weights; every match shows why it ranked first, and weights can move with real data.' },
+      { call: 'Fixed slots instead of request → wait → negotiate', why: 'Removes the coordination tax that makes peer mocks fall apart.' },
+      { call: 'Orchestrate Meet + a shared workspace, do not build video', why: 'An MVP should prove the marketplace, not rebuild infrastructure.' },
+      { call: 'Free peer tier, ₹499 verified senior, ₹799–₹999 expert later', why: 'Free practice builds supply and habit; paid sessions are where seniority actually matters.' },
+      { call: 'Supply first, in narrow tracks (DSA, Backend, System Design)', why: 'A two-sided marketplace dies without liquidity, so the cold start is engineered, not hidden: curated cohort, real slots, waitlist when there is no fit.' },
+    ],
+    shipped: [
+      'Working prototype built in Google AI Studio, live on the web',
+      'Onboarding, profiles and interview-need creation',
+      'Configurable match engine with reasons',
+      'Availability and slot booking',
+      'Session command center with pre-session checklist',
+      'Structured feedback and a 3-step action plan',
+      'Pricing and payment simulation, admin, safety and analytics',
+      '18-slide investor pitch and a ₹10 lakh use-of-funds plan',
+    ],
+    outcomes: [
+      'North Star: useful completed mocks per active candidate (completed and confirmed useful)',
+      'Supporting: activation, match rate and time to match, show-up and no-show, feedback completion and repeat, paid conversion and contribution margin',
+      'First experiments planned on price, feedback format and booking',
+      'Honest status: a working prototype on browser storage and demo profiles; production backend, payments and real supply are the next step',
+    ],
+    learned: 'Finding someone to practise with is not the same as finding the right person to practise with. In a marketplace, the transaction is the product.',
+  },
+  {
+    slug: 'whoop-adaptive-goal-planner',
+    title: 'From measuring the body to planning the day',
+    org: 'WHOOP · Product case study (PRD)',
+    role: 'Product Manager (author)',
+    period: '2026 · HelloPM Cohort 51',
+    kind: 'concept',
+    links: [{ label: 'Open the prototype (AI Studio)', href: 'https://ai.studio/apps/15cdd77c-0401-4aba-a182-3adfdb1b04d5' }],
+    oneLiner: 'A PRD and prototype for an AI planner that turns recovery, training plan, calendar and weather into one daily workout decision.',
+    tags: ['AI product', 'PRD', 'Wearables', 'Retention'],
+    accent: 'marigold',
+    metrics: [
+      { value: '4 → 1', label: 'apps reconciled every morning, turned into one answer' },
+      { value: '65%+', label: 'target match / accept rate within two quarters' },
+      { value: '4', label: 'guardrails that can block a release' },
+      { value: '≥ 50%', label: 'falsifiable bar to fund the build (pause if < 30%)' },
+    ],
+    problem:
+      'Athletes training for a fixed goal still have to decide their workout every morning by checking WHOOP, TrainingPeaks, their calendar and the weather, four tools that do not talk to each other. WHOOP explains the body; the user still plans the day.',
+    users: ['High-adherence planners training for a race or programme', 'Reactive improvisers who adjust day to day', 'Out of scope: plan abandoners, who need a motivation product'],
+    discovery: [
+      'Read recurring complaints on the WHOOP community and Reddit, and said so plainly: this is secondary research, not interviews.',
+      'Five Whys landed on an org problem, not a tech one: each feature team owns its own screen, so nobody owns the moment a decision is made.',
+      'Business case: WHOOP earns only from subscriptions (~$199–$359 a year), so a plan users depend on daily raises switching cost at renewal.',
+      'Compared Garmin, COROS, Apple Watch, Polar, Oura and TrainingPeaks: none combines recovery, calendar, weather and the training plan into one call.',
+      'Wrote a research plan to interview 5–8 athletes, with a success bar of 5 of 8 describing the same morning reconciling moment unprompted.',
+    ],
+    decisions: [
+      { call: 'An AI planning engine over four other directions', why: 'Context → Reasoning → Priority → Adaptive Planner turns existing data into one recommendation with a confidence score.' },
+      { call: 'Suggest, never enforce', why: 'Every recommendation can be accepted, modified or rejected, with a plain-language reason whenever it differs from the scheduled session.' },
+      { call: 'Design the cold start and the ugly state', why: 'Low Confidence until 14 days of data and 5 responses; an override review triggers if more than 35% are overridden for 2 weeks.' },
+      { call: 'Safety cap on intensity', why: 'Never recommend harder or longer than the user’s own 30-day maximum Strain without an explicit override and a warning.' },
+      { call: 'Guardrails against gaming the goal', why: 'A planner that only suggests easy sessions would score well, so intensity drift, override rate, injury flags and post-override disengagement are checked at every release.' },
+      { call: 'MVP = Recovery + Plan + Calendar', why: 'Weather, travel substitution and coach mode wait for Phases 2–3; fully automatic changes are out of scope in every phase.' },
+    ],
+    shipped: [
+      'Executive-review PRD (v2.0) for leadership, engineering, design, data science and support',
+      'Clickable prototype in Google AI Studio: morning dashboard, recommendation with reason, low-confidence state',
+      'Segments, 5 jobs-to-be-done and 3 personas',
+      'User flows, MoSCoW and illustrative RICE, user stories and 9 functional requirements',
+      'North Star, guardrails, risks, 4-phase roadmap and RACI',
+      'A red-team review of the PRD’s own weakest assumptions',
+    ],
+    outcomes: [
+      'North Star: share of recommendations where the logged workout matches within 36 hours, or the user taps Accept',
+      'Supporting: plan acceptance, workout completion, training consistency, 90-day retention, NPS and renewal versus an unexposed group',
+      'Asks for approval to validate first, not to build all four phases on faith',
+    ],
+    risks: [
+      { risk: 'Users find it “bossy” and disengage', mitigation: 'Every recommendation is editable and explained; default to suggesting.' },
+      { risk: 'One bad early call damages trust in everything after it', mitigation: 'Conservative defaults at launch; confidence score always visible.' },
+      { risk: 'Explanation text is wrong or inconsistent', mitigation: 'Templated explanations tied to real data, not open-ended generation.' },
+      { risk: 'Calendar access feels invasive', mitigation: 'Only availability windows are read; clear opt-in in plain language.' },
+    ],
+    learned: 'The next step for a data product is rarely more data. It is turning the data you already have into a decision someone can act on without extra thinking.',
+  },
+  {
+    slug: 'zepto-eta-trust',
+    title: 'Making “10 minutes” mean something',
+    org: 'Zepto · Product case study (PRD)',
+    role: 'Product Manager (author)',
+    period: 'Jun 2026 · HelloPM',
+    kind: 'concept',
+    links: [{ label: 'Open the prototype (AI Studio)', href: 'https://ai.studio/apps/2b9a1d93-e7de-45c8-9117-3a48d792612a' }],
+    oneLiner: 'Research, prioritisation and a prototype to rebuild trust in quick-commerce delivery times with ETA ranges, a confidence meter and proactive delay alerts.',
+    tags: ['User research', 'Prioritisation', 'Quick commerce', 'Trust'],
+    accent: 'olive',
+    metrics: [
+      { value: '64.3%', label: 'ordered for a short ETA and got it later' },
+      { value: '35.7%', label: 'named “ETA keeps changing” as the top problem' },
+      { value: '64.3%', label: 'dissatisfied with their last support chat' },
+      { value: '3', label: 'features picked from 10 ideas by RICE' },
+    ],
+    problem:
+      'Frequent quick-commerce shoppers struggle to trust delivery times because the estimate changes again and again after they order, which hurts confidence in the app.',
+    users: ['Frequent, time-sensitive online shoppers', 'Persona: Karan, a developer in Ahmedabad who orders between work', 'Zepto support and operations teams'],
+    discovery: [
+      'Mapped the market (Blinkit ~45–46% share, Instamart ~25%, BigBasket) and mined Reddit and social posts for pain points.',
+      'Surveyed 19 users: 35.7% said the ETA keeps changing, 21.4% cited delays in general, and 9 of 14 ordered because of a short ETA that then slipped.',
+      'Found two more pains: damaged items (rotten produce 28.6%, melted ice cream 14.3%) and a support bot that repeats scripts (35.7%), with 28.6% unable to reach a human at all.',
+      'Scored problems with PIF: delivery ETA 13, the AI-bot trap 11, poor quality 7. ETA trust came out on top.',
+    ],
+    decisions: [
+      { call: 'Solve trust in the estimate, not raw speed', why: 'Users did not ask for faster; they asked for an ETA that holds. Goal: transparent, realistic estimates before and after ordering.' },
+      { call: 'Show an ETA range (e.g. 10–15 min) instead of one number', why: 'Top RICE score (11). A range that holds beats a promise that breaks.' },
+      { call: 'Add an ETA confidence meter', why: 'RICE 9. A score like 92%, based on demand, rider availability and store load, tells users how much to rely on the estimate.' },
+      { call: 'Alert on delays before the user notices, with automatic credit', why: 'RICE 7. An updated ETA plus ₹10 credit turns a broken promise into a kept one.' },
+      { call: 'Hold back queue position and bigger compensation', why: 'Queue position tied with alerts at 7 but added less trust; compensation credits scored 5.' },
+    ],
+    shipped: [
+      'Market and competitor research, survey of 19 users and a persona',
+      'Problem statement, PIF scoring and RICE across 10 solution ideas',
+      'End-to-end user flow, including the delay branch',
+      'Prototype screens: checkout with a 12–18 min range and 94% confidence, order tracking, delay management with ₹10 credit',
+      'Success metrics, risks and expected impact',
+    ],
+    outcomes: [
+      'Key metric: on-time delivery accuracy',
+      'Secondary: fewer ETA-related support tickets, more order-tracking engagement',
+      'Guardrail: order conversion rate must not drop',
+      'Expected impact: more trust and transparency for users; retention, CSAT and fewer tickets for the business',
+    ],
+    risks: [
+      { risk: 'Users prefer a short single ETA', mitigation: 'A/B test the range against the single number.' },
+      { risk: 'Users ignore the confidence score', mitigation: 'Clear, glanceable design.' },
+      { risk: 'Users exploit delay credits', mitigation: 'Limit how often credits can be earned.' },
+      { risk: 'A range feels slower', mitigation: 'Test different range widths.' },
+    ],
+    learned: 'Speed is the promise, but trust is the product. People forgive a late order far sooner than a number that keeps changing.',
+  },
   {
     slug: 'ai-warehouse-management',
     title: 'Teaching warehouses to see',
@@ -181,6 +350,8 @@ export const caseStudies: CaseStudy[] = [
 
 export const journey = [
   { period: '2026 →', title: 'Product Manager', org: 'Open to roles', note: 'AI Product Management certified. Looking for the next product to own.' },
+  { period: '2026', title: 'Co-Founder & CMO', org: 'MockMate', note: 'Mock-interview marketplace for engineers: working prototype and investor pitch.', slug: 'mockmate' },
+  { period: '2026', title: 'Product case studies', org: 'HelloPM', note: 'PRDs and prototypes for WHOOP (AI goal planner) and Zepto (ETA trust).', slug: 'whoop-adaptive-goal-planner' },
   { period: '2025 – 26', title: 'CMO · Product & Growth', org: 'BharatGodam Solutions LLP', note: 'AI warehouse system and a 4-sided agri marketplace.', slug: 'ai-warehouse-management' },
   { period: '2023 – 25', title: 'Co-Founder & CMO', org: 'Fit By Veda', note: 'Built a wellness brand from ₹1 lakh to ₹1 crore+.', slug: 'fit-by-veda' },
   { period: '2022 – 23', title: 'Campaign Strategy & Marketing', org: 'Election Management & Image Building SP', note: 'Campaigns for 1 Chairman, 3 MLAs and 2 MPs who won.', slug: 'election-campaigns' },
