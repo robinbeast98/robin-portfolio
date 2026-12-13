@@ -14,7 +14,7 @@ export const SITE_PAGES: SitePage[] = [
   ...caseStudies.map((c) => ({
     path: caseHref(c),
     title: `${isProject(c) ? 'Project' : 'Case study'}: ${c.title}`,
-    sections: ['metrics', 'problem', 'discovery', 'decisions', 'outcomes'],
+    sections: [...(c.video ? ['video'] : []), 'metrics', 'problem', 'discovery', 'decisions', 'outcomes'],
   })),
   { path: '/how-i-work', title: 'How I work: product playbook', sections: ['principles', 'playbook', 'toolkit'] },
   { path: '/journey', title: 'Journey: experience & education', sections: ['timeline', 'education'] },

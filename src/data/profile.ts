@@ -46,6 +46,8 @@ export interface CaseStudy {
   links?: { label: string; href: string }[];
   /** Risks and how the design reduces them (concept work). */
   risks?: { risk: string; mitigation: string }[];
+  /** A YouTube video shown on the case page. */
+  video?: { youtubeId: string; title: string; caption: string };
   oneLiner: string;
   tags: string[];
   accent: 'olive' | 'marigold';
@@ -230,6 +232,7 @@ export const caseStudies: CaseStudy[] = [
     role: 'CMO · Product & Growth',
     period: 'May 2025 – Feb 2026',
     link: 'https://www.bharatgodam.com',
+    video: { youtubeId: 'b8vQWAeuQZs', title: 'BharatGodam Solutions LLP', caption: 'BharatGodam on YouTube' },
     oneLiner: 'An AI/ML Warehouse Management System built from zero and deployed in 5 enterprise warehouses.',
     tags: ['AI product', '0 → 1', 'B2B', 'Computer vision'],
     accent: 'olive',

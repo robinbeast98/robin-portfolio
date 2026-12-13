@@ -1,5 +1,6 @@
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from 'lucide-react';
 import { caseHref, caseStudies, isProject, projectCases, workCases, type CaseStudy } from '@/data/profile';
 import { ArrowLink, PageIntro, PageTransition, Reveal, SectionMark } from '@/components/ui';
 import NotFound from './NotFound';
@@ -62,6 +63,41 @@ export function Projects() {
   );
 }
 
+/** Click-to-play YouTube: a light thumbnail until the visitor presses play. */
+function VideoCard({ video }: { video: NonNullable<CaseStudy['video']> }) {
+  const [playing, setPlaying] = useState(false);
+  const watch = `https://www.youtube.com/watch?v=${video.youtubeId}`;
+  return (
+    <figure>
+      <div className="relative aspect-video overflow-hidden rounded-2xl border border-line bg-ink">
+        {playing ? (
+          <iframe
+            className="absolute inset-0 h-full w-full"
+            src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&playsinline=1`}
+            title={video.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        ) : (
+          <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0 h-full w-full" aria-label={`Play video: ${video.title}`}>
+            <img src={`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100" />
+            <span className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+            <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-paper text-ink shadow-lg transition-transform group-hover:scale-110 sm:h-20 sm:w-20">
+              <Play className="ml-1 h-7 w-7 fill-current" />
+            </span>
+            <span className="absolute bottom-4 left-4 text-left text-sm font-medium text-white">{video.title}</span>
+          </button>
+        )}
+      </div>
+      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
+        <span>{video.caption}</span>
+        <a href={watch} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-olive hover:underline">Watch on YouTube <ArrowUpRight className="h-3.5 w-3.5" /></a>
+      </figcaption>
+    </figure>
+  );
+}
+
 export function CaseStudyPage() {
   const { slug } = useParams();
   const { pathname } = useLocation();
@@ -71,7 +107,11 @@ export function CaseStudyPage() {
   const concept = isProject(c);
   const group = concept ? projectCases : workCases;
   const next = group[(group.indexOf(c) + 1) % group.length];
-  const links = [...(c.link ? [{ label: 'Visit site', href: c.link }] : []), ...(c.links ?? [])];
+  const links = [
+    ...(c.link ? [{ label: 'Visit site', href: c.link }] : []),
+    ...(c.video ? [{ label: 'Watch the video', href: `https://www.youtube.com/watch?v=${c.video.youtubeId}` }] : []),
+    ...(c.links ?? []),
+  ];
 
   return (
     <PageTransition>
@@ -114,6 +154,13 @@ export function CaseStudyPage() {
             ))}
           </div>
         </section>
+
+        {c.video && (
+          <section className="page mt-16" data-ai-section="video">
+            <SectionMark n="▶">See it in action</SectionMark>
+            <Reveal className="mt-6 block"><VideoCard video={c.video} /></Reveal>
+          </section>
+        )}
 
         <div className="page mt-20 grid gap-16 lg:grid-cols-[220px_1fr]">
           <aside className="hidden lg:block">
