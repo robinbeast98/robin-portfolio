@@ -2,7 +2,7 @@
 
 A short, editorial portfolio for product-management roles: Army veteran → founder → PM, plus the Ironman story.
 
-**Stack:** React 18 + Vite + TypeScript + Tailwind + Framer Motion. One Vercel serverless function for the AI assistant.
+**Stack:** React 18 + Vite + TypeScript + Tailwind + Framer Motion. Static site, no backend.
 
 ## Pages
 - `/` home: hero with a live, cycling "product brief", headline numbers, recent work, playbook teaser, story teaser
@@ -10,17 +10,18 @@ A short, editorial portfolio for product-management roles: Army veteran → foun
 - `/how-i-work`: principles, the Discover → Learn loop, skills and toolkit
 - `/journey`: timeline and education
 - `/story`: soldier to Ironman
-- `/contact`: EmailJS form (falls back to `mailto:` until configured) and direct links
+- `/projects`, `/projects/:slug`: PRDs, prototypes and MockMate
+- `/contact`: direct WhatsApp, email, call, LinkedIn, Instagram and resume
 
 ## Features
-- **Spotlight search**: `⌘K` / `Ctrl K` / `/`. Searches pages, case studies, journey, skills and actions. Any query can be handed to the assistant.
-- **AI assistant**: answers recruiter questions, opens the right page and highlights the section that proves the answer. It uses Groq through `api/chat.ts`. Without a key, it falls back to built-in answers.
+- **Spotlight search**: `⌘K` / `Ctrl K` / `/`. Searches pages, case studies, journey, skills and actions.
+- **Resume preview**: resume links open the PDF in an on-page viewer, with open-in-new-tab and download.
 - Light and dark mode, mobile dock, reduced-motion support.
 
 ## Edit content
-All content lives in **`src/data/profile.ts`**. The site, search and assistant all read from it.
+All content lives in **`src/data/profile.ts`**. The site and search both read from it.
 - **Ironman:** fill in `ironman.race`, `ironman.date` and `ironman.finishTime`. If the race was a 70.3, change the distances.
-- **Resume:** replace `public/Robin_Bisht_CV.pdf`.
+- **Resume:** see *Updating the resume* below.
 
 ## Run
 ```bash
@@ -29,12 +30,7 @@ npm run dev
 ```
 
 ## Deploy (Vercel)
-Import the repo; the framework is detected as Vite. Set these environment variables (see `.env.example`):
-- `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`, optional `VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID`
-- `GROQ_API_KEY`: server-side only
-- `ALLOWED_ORIGINS`: comma-separated custom domains allowed to call `/api/chat`. `robin*.vercel.app` and localhost are always allowed.
-
-EmailJS template variables: `name`, `email`, `company`, `topic`, `subject`, `message`, `timestamp`, `to_email`.
+Import the repo; the framework is detected as Vite. No environment variables are needed.
 
 ## Updating the resume
 

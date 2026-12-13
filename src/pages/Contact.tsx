@@ -1,91 +1,68 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Check, Copy, FileText, Linkedin, Mail, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, FileText, Instagram, Linkedin, Mail, MessageCircle, Phone } from 'lucide-react';
 import { profile } from '@/data/profile';
-import { emailConfigured, mailtoFor, sendContact, type ContactMessage } from '@/lib/email';
-import { PageIntro, PageTransition, SectionMark } from '@/components/ui';
+import { PageIntro, PageTransition, Reveal, SectionMark } from '@/components/ui';
 
-const TOPICS = ['PM role', 'Advisory / consulting', 'Collaboration', 'Just saying hi'];
+const WHATSAPP_TEXT = encodeURIComponent('Hi Robin, I came across your portfolio and would like to talk.');
 
 export default function Contact() {
-  const [form, setForm] = useState<ContactMessage>({ name: '', email: '', company: '', topic: TOPICS[0], message: '' });
-  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [copied, setCopied] = useState(false);
-  const set = (k: keyof ContactMessage) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm({ ...form, [k]: e.target.value });
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!emailConfigured) {
-      window.location.href = mailtoFor(form);
-      return;
-    }
-    setState('sending');
-    try {
-      await sendContact(form);
-      setState('sent');
-    } catch {
-      setState('error');
-    }
-  };
-
   const copy = async () => {
-    await navigator.clipboard.writeText(profile.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1600);
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch { /* clipboard blocked: the mailto link still works */ }
   };
 
-  const field = 'w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted focus:border-ink';
+  const primary = [
+    { href: `https://wa.me/${profile.phoneRaw}?text=${WHATSAPP_TEXT}`, icon: MessageCircle, title: 'Chat on WhatsApp', sub: profile.phone, note: 'Fastest reply', external: true },
+    { href: `mailto:${profile.email}?subject=${encodeURIComponent('Hello from your portfolio')}`, icon: Mail, title: 'Write an email', sub: profile.email, note: 'Opens your mail app', external: false },
+  ];
+  const secondary = [
+    { href: `tel:+${profile.phoneRaw}`, icon: Phone, label: `Call · ${profile.phone}`, external: false },
+    { href: profile.linkedin, icon: Linkedin, label: 'LinkedIn', external: true },
+    { href: profile.instagram, icon: Instagram, label: `Instagram · ${profile.instagramHandle}`, external: true },
+  ];
 
   return (
     <PageTransition>
       <PageIntro kicker="Contact" title={<>Let’s talk about your <em className="text-olive">next</em> product.</>}>
-        Hiring a PM, looking for a founder’s view on a product, or just curious about the Ironman.
+        Hiring a PM, looking for a founder’s view on a product, or just curious about the Ironman. Pick whatever is easiest for you.
       </PageIntro>
 
       <div className="page grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-        <section className="card p-6 sm:p-8" data-ai-section="form">
-          <AnimatePresence mode="wait">
-            {state === 'sent' ? (
-              <motion.div key="sent" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="py-16 text-center">
-                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-olive text-paper"><Check className="h-6 w-6" /></span>
-                <h2 className="mt-6 font-serif text-4xl">Message received.</h2>
-                <p className="mt-3 text-muted">Thanks, {form.name.split(' ')[0]}. Robin will get back to you at {form.email}.</p>
-              </motion.div>
-            ) : (
-              <motion.form key="form" onSubmit={submit} className="space-y-5">
-                <div>
-                  <p className="label mb-3">What’s this about?</p>
-                  <div className="flex flex-wrap gap-2">
-                    {TOPICS.map((t) => (
-                      <button type="button" key={t} onClick={() => setForm({ ...form, topic: t })} className={`rounded-full border px-4 py-2 text-sm transition-colors ${form.topic === t ? 'border-ink bg-ink text-paper' : 'border-line text-muted hover:border-ink'}`}>{t}</button>
-                    ))}
-                  </div>
-                </div>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <input required className={field} placeholder="Your name" value={form.name} onChange={set('name')} aria-label="Your name" />
-                  <input required type="email" className={field} placeholder="Email" value={form.email} onChange={set('email')} aria-label="Email" />
-                </div>
-                <input className={field} placeholder="Company (optional)" value={form.company} onChange={set('company')} aria-label="Company" />
-                <textarea required rows={5} className={`${field} resize-none`} placeholder="Tell me about the role or the product…" value={form.message} onChange={set('message')} aria-label="Message" />
-                {state === 'error' && <p className="text-sm text-marigold">That didn’t send. <a className="underline" href={mailtoFor(form)}>Send it by email instead</a>.</p>}
-                <button disabled={state === 'sending'} className="btn-ink w-full justify-center !py-3.5 disabled:opacity-60">
-                  {state === 'sending' ? 'Sending…' : <>Send message <ArrowRight className="h-4 w-4" /></>}
-                </button>
-              </motion.form>
-            )}
-          </AnimatePresence>
+        <section className="space-y-4" data-ai-section="direct">
+          {primary.map((c, i) => (
+            <Reveal key={c.title} delay={i * 0.06}>
+              <a href={c.href} {...(c.external ? { target: '_blank', rel: 'noreferrer' } : {})} className="card press group flex items-center gap-5 p-6 transition-all hover:-translate-y-0.5 hover:border-ink sm:p-8">
+                <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl ${i === 0 ? 'bg-olive text-paper' : 'bg-ink text-paper'}`}><c.icon className="h-6 w-6" /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="label block">{c.note}</span>
+                  <span className="mt-1 block font-serif text-3xl leading-tight sm:text-4xl">{c.title}</span>
+                  <span className="mt-1 block truncate text-sm text-muted">{c.sub}</span>
+                </span>
+                <ArrowUpRight className="h-6 w-6 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </Reveal>
+          ))}
+          <Reveal delay={0.12}>
+            <button onClick={copy} className="flex w-full items-center justify-between rounded-xl border border-line px-4 py-3.5 text-left text-sm transition-colors hover:border-ink">
+              <span className="flex items-center gap-3"><Mail className="h-4 w-4 text-muted" />{copied ? 'Email copied' : `Copy email · ${profile.email}`}</span>
+              {copied ? <Check className="h-4 w-4 text-olive" /> : <Copy className="h-4 w-4 text-muted" />}
+            </button>
+          </Reveal>
         </section>
 
-        <aside className="space-y-8" data-ai-section="direct">
+        <aside className="space-y-8">
           <div>
-            <SectionMark>Direct line</SectionMark>
+            <SectionMark>Elsewhere</SectionMark>
             <div className="mt-5 space-y-2">
-              <button onClick={copy} className="flex w-full items-center justify-between rounded-xl border border-line px-4 py-3.5 text-left text-sm transition-colors hover:border-ink">
-                <span className="flex items-center gap-3"><Mail className="h-4 w-4 text-muted" />{profile.email}</span>
-                {copied ? <Check className="h-4 w-4 text-olive" /> : <Copy className="h-4 w-4 text-muted" />}
-              </button>
-              <a href={`https://wa.me/${profile.phoneRaw}`} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-line px-4 py-3.5 text-sm transition-colors hover:border-ink"><MessageCircle className="h-4 w-4 text-muted" />WhatsApp · {profile.phone}</a>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-line px-4 py-3.5 text-sm transition-colors hover:border-ink"><Linkedin className="h-4 w-4 text-muted" />LinkedIn</a>
+              {secondary.map((s) => (
+                <a key={s.label} href={s.href} {...(s.external ? { target: '_blank', rel: 'noreferrer' } : {})} className="flex items-center gap-3 rounded-xl border border-line px-4 py-3.5 text-sm transition-colors hover:border-ink">
+                  <s.icon className="h-4 w-4 text-muted" />{s.label}
+                </a>
+              ))}
               <a href={profile.resume} data-resume target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-line px-4 py-3.5 text-sm transition-colors hover:border-ink"><FileText className="h-4 w-4 text-muted" />Resume (PDF)</a>
             </div>
           </div>

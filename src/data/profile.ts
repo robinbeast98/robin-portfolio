@@ -1,7 +1,7 @@
 /**
  * Single source of truth for the whole site: pages, spotlight search and the
- * AI assistant all read from here. Every fact comes from Robin's CV; edit here
- * and the site, search and assistant stay in sync.
+ * search all read from here. Every fact comes from Robin's CV; edit here
+ * and the site and search stay in sync.
  */
 
 export const profile = {

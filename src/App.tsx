@@ -1,10 +1,9 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { Footer, Nav } from '@/components/Chrome';
 import { TabBar } from '@/components/TabBar';
 import { Spotlight, useSpotlight } from '@/components/Spotlight';
-import { Assistant } from '@/components/Assistant';
 import { ResumeViewer } from '@/components/ResumeViewer';
 import Home from '@/pages/Home';
 
@@ -30,7 +29,6 @@ const TITLES: Record<string, string> = {
 export default function App() {
   const location = useLocation();
   const { open, setOpen } = useSpotlight();
-  const [ask, setAsk] = useState<string | null>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -61,8 +59,7 @@ export default function App() {
       </div>
       <Footer />
       <TabBar />
-      <Spotlight open={open} onClose={() => setOpen(false)} onAsk={setAsk} />
-      <Assistant pending={ask} onPendingDone={() => setAsk(null)} />
+      <Spotlight open={open} onClose={() => setOpen(false)} />
       <ResumeViewer />
     </div>
   );

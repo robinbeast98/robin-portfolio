@@ -52,20 +52,6 @@
 }
 .dark .grain::before { opacity: 0.06; }
 
-/* AI assistant spotlight */
-.ai-highlight {
-  position: relative;
-  border-radius: 1rem;
-  box-shadow: 0 0 0 2px rgb(var(--marigold)), 0 0 0 10px rgb(var(--marigold) / 0.15);
-  transition: box-shadow 0.4s ease;
-}
-.ai-highlight-badge {
-  position: absolute; top: -14px; left: 16px; z-index: 5;
-  background: rgb(var(--marigold)); color: #16150F;
-  font: 500 11px/1 'JetBrains Mono', monospace; letter-spacing: 0.06em;
-  padding: 6px 10px; border-radius: 999px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

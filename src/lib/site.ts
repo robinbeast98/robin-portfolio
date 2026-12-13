@@ -1,6 +1,6 @@
 import { caseHref, caseStudies, hrefForSlug, isProject, journey, principles, skills, tools, profile } from '@/data/profile';
 
-/** Every page (and its highlightable sections) - shared by search and the assistant. */
+/** Every page (and its highlightable sections) - used by search. */
 export interface SitePage {
   path: string;
   title: string;
@@ -19,7 +19,7 @@ export const SITE_PAGES: SitePage[] = [
   { path: '/how-i-work', title: 'How I work: product playbook', sections: ['principles', 'playbook', 'toolkit'] },
   { path: '/journey', title: 'Journey: experience & education', sections: ['timeline', 'education'] },
   { path: '/story', title: 'Story: soldier to Ironman', sections: ['ironman', 'chapters'] },
-  { path: '/contact', title: 'Contact', sections: ['form', 'direct'] },
+  { path: '/contact', title: 'Contact', sections: ['direct'] },
 ];
 
 export const ALL_SECTIONS = [...new Set(SITE_PAGES.flatMap((p) => p.sections))];

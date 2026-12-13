@@ -2,7 +2,7 @@ import { openResume } from '@/components/ResumeViewer';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, CornerDownLeft, Search, Sparkles } from 'lucide-react';
+import { ArrowRight, CornerDownLeft, Search } from 'lucide-react';
 import { buildSearchIndex, searchItems, type SearchItem } from '@/lib/site';
 
 export function useSpotlight() {
@@ -24,14 +24,14 @@ export function useSpotlight() {
   return { open, setOpen };
 }
 
-export function Spotlight({ open, onClose, onAsk }: { open: boolean; onClose: () => void; onAsk: (q: string) => void }) {
+export function Spotlight({ open, onClose }: { open: boolean; onClose: () => void }) {
   const index = useMemo(buildSearchIndex, []);
   const [q, setQ] = useState('');
   const [active, setActive] = useState(0);
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
   const results = useMemo(() => searchItems(index, q), [index, q]);
-  const total = results.length + (q.trim() ? 1 : 0); // last row: "Ask the assistant"
+  const total = results.length;
 
   useEffect(() => {
     if (open) {
@@ -44,7 +44,7 @@ export function Spotlight({ open, onClose, onAsk }: { open: boolean; onClose: ()
 
   const choose = (item?: SearchItem) => {
     onClose();
-    if (!item) return onAsk(q.trim());
+    if (!item) return;
     if (item.id === 'a-resume') openResume();
     else if (item.href) window.open(item.href, item.href.startsWith('mailto') ? '_self' : '_blank');
     else if (item.path) navigate(item.path);
@@ -93,15 +93,6 @@ export function Spotlight({ open, onClose, onAsk }: { open: boolean; onClose: ()
                   </li>
                 );
               })}
-              {q.trim() && (
-                <li>
-                  <p className="label px-3 pb-1 pt-3">Assistant</p>
-                  <button onMouseEnter={() => setActive(results.length)} onClick={() => choose(undefined)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm ${active === results.length ? 'bg-marigold text-[#16150F]' : ''}`}>
-                    <Sparkles className="h-4 w-4 shrink-0" />
-                    <span className="truncate">Ask the assistant: “{q.trim()}”</span>
-                  </button>
-                </li>
-              )}
             </ul>
             <div className="flex justify-between border-t border-line px-4 py-2 font-mono text-[10px] text-muted">
               <span className="hidden sm:inline">↑ ↓ navigate · ↵ open</span><span className="sm:hidden">Tap to open</span>
