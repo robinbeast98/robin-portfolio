@@ -365,8 +365,6 @@ export const hrefForSlug = (slug: string) => {
 
 export const journey = [
   { period: '2026 →', title: 'Product Manager', org: 'Open to roles', note: 'AI Product Management certified. Looking for the next product to own.' },
-  { period: '2026', title: 'Co-Founder & CMO', org: 'MockMate', note: 'Mock-interview marketplace for engineers: working prototype and investor pitch.', slug: 'mockmate' },
-  { period: '2026', title: 'Product case studies', org: 'HelloPM', note: 'PRDs and prototypes for WHOOP (AI goal planner) and Zepto (ETA trust).', slug: 'whoop-adaptive-goal-planner' },
   { period: '2025 – 26', title: 'CMO · Product & Growth', org: 'BharatGodam Solutions LLP', note: 'AI warehouse system and a 4-sided agri marketplace.', slug: 'ai-warehouse-management' },
   { period: '2023 – 25', title: 'Co-Founder & CMO', org: 'Fit By Veda', note: 'Built a wellness brand from ₹1 lakh to ₹1 crore+.', slug: 'fit-by-veda' },
   { period: '2022 – 23', title: 'Campaign Strategy & Marketing', org: 'Election Management & Image Building SP', note: 'Campaigns for 1 Chairman, 3 MLAs and 2 MPs who won.', slug: 'election-campaigns' },
