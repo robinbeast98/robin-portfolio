@@ -348,6 +348,16 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
+/** Shipped work lives under /work, PRDs / prototypes / pre-launch under /projects. */
+export const isProject = (c: CaseStudy) => c.kind === 'concept';
+export const caseHref = (c: CaseStudy) => `${isProject(c) ? '/projects' : '/work'}/${c.slug}`;
+export const workCases = caseStudies.filter((c) => !isProject(c));
+export const projectCases = caseStudies.filter(isProject);
+export const hrefForSlug = (slug: string) => {
+  const c = caseStudies.find((x) => x.slug === slug);
+  return c ? caseHref(c) : `/work/${slug}`;
+};
+
 export const journey = [
   { period: '2026 →', title: 'Product Manager', org: 'Open to roles', note: 'AI Product Management certified. Looking for the next product to own.' },
   { period: '2026', title: 'Co-Founder & CMO', org: 'MockMate', note: 'Mock-interview marketplace for engineers: working prototype and investor pitch.', slug: 'mockmate' },

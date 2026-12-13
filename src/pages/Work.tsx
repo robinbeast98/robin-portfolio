@@ -1,59 +1,62 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { caseStudies } from '@/data/profile';
-import { PageIntro, PageTransition, Reveal, SectionMark } from '@/components/ui';
+import { caseHref, caseStudies, isProject, projectCases, workCases, type CaseStudy } from '@/data/profile';
+import { ArrowLink, PageIntro, PageTransition, Reveal, SectionMark } from '@/components/ui';
 import NotFound from './NotFound';
 
-const GROUPS = [
-  { kind: 'concept', title: 'Product case studies & prototypes · 2026', note: 'Research, PRDs, prioritisation and working prototypes' },
-  { kind: 'shipped', title: 'Shipped & scaled', note: 'In production, with real outcomes' },
-] as const;
+function CaseList({ list }: { list: CaseStudy[] }) {
+  return (
+    <ul className="border-t border-line">
+      {list.map((c, i) => (
+        <Reveal key={c.slug} delay={i * 0.05}>
+          <li className="border-b border-line">
+            <Link to={caseHref(c)} className="group grid items-center gap-4 py-8 sm:grid-cols-[60px_1fr_auto] sm:gap-8">
+              <span className="font-mono text-sm text-marigold">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <p className="label">{c.org.split(' (')[0]} · {c.period}</p>
+                <h2 className="mt-2 font-serif text-3xl leading-tight transition-colors group-hover:text-olive sm:text-[2.6rem]">{c.title}</h2>
+                <p className="mt-2 max-w-2xl text-sm text-muted">{c.oneLiner}</p>
+                <div className="mt-4 flex flex-wrap gap-1.5">{c.tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>
+              </div>
+              <div className="flex items-center gap-6 sm:flex-col sm:items-end">
+                <div className="max-w-[12rem] sm:text-right">
+                  <p className="font-serif text-3xl">{c.metrics[0].value}</p>
+                  <p className="text-xs text-muted">{c.metrics[0].label}</p>
+                </div>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line transition-all group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </div>
+            </Link>
+          </li>
+        </Reveal>
+      ))}
+    </ul>
+  );
+}
 
 export function Work() {
   return (
     <PageTransition>
       <PageIntro kicker="Work · Case studies" title={<>Products I’ve <em className="text-olive">owned</em>, end to end.</>}>
-        Shipped products and product case studies, each written like a product review: the problem, who it was for, the calls I made and how success is measured.
+        Each one is written like a product review: the problem, who it was for, the calls I made and what happened.
       </PageIntro>
       <section className="page" data-ai-section="cases">
-        {GROUPS.map((g) => {
-          const list = caseStudies.filter((c) => (c.kind ?? 'shipped') === g.kind);
-          if (!list.length) return null;
-          return (
-            <div key={g.kind} className="mb-16 last:mb-0">
-              <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="label !text-ink">{g.title}</h2>
-                <p className="text-xs text-muted">{g.note}</p>
-              </div>
-              <ul className="border-t border-line">
-                {list.map((c, i) => (
-                  <Reveal key={c.slug} delay={i * 0.05}>
-                    <li className="border-b border-line">
-                      <Link to={`/work/${c.slug}`} className="group grid items-center gap-4 py-8 sm:grid-cols-[60px_1fr_auto] sm:gap-8">
-                        <span className="font-mono text-sm text-marigold">{String(caseStudies.indexOf(c) + 1).padStart(2, '0')}</span>
-                        <div>
-                          <p className="label">{c.org.split(' (')[0]} · {c.period}</p>
-                          <h3 className="mt-2 font-serif text-3xl leading-tight transition-colors group-hover:text-olive sm:text-[2.6rem]">{c.title}</h3>
-                          <p className="mt-2 max-w-2xl text-sm text-muted">{c.oneLiner}</p>
-                          <div className="mt-4 flex flex-wrap gap-1.5">{c.tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>
-                        </div>
-                        <div className="flex items-center gap-6 sm:flex-col sm:items-end">
-                          <div className="max-w-[12rem] sm:text-right">
-                            <p className="font-serif text-3xl">{c.metrics[0].value}</p>
-                            <p className="text-xs text-muted">{c.metrics[0].label}</p>
-                          </div>
-                          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line transition-all group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
-                            <ArrowRight className="h-4 w-4" />
-                          </span>
-                        </div>
-                      </Link>
-                    </li>
-                  </Reveal>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
+        <CaseList list={workCases} />
+        <div className="mt-8"><ArrowLink to="/projects">See my projects: PRDs, prototypes and a pre-launch startup</ArrowLink></div>
+      </section>
+    </PageTransition>
+  );
+}
+
+export function Projects() {
+  return (
+    <PageTransition>
+      <PageIntro kicker="Projects · 2026" title={<>Problems I’ve <em className="text-olive">taken apart</em>.</>}>
+        Product case studies and prototypes: user research, PRDs, prioritisation and working prototypes, plus MockMate, a startup I co-founded that is still pre-launch.
+      </PageIntro>
+      <section className="page" data-ai-section="projects">
+        <CaseList list={projectCases} />
       </section>
     </PageTransition>
   );
@@ -61,18 +64,20 @@ export function Work() {
 
 export function CaseStudyPage() {
   const { slug } = useParams();
-  const idx = caseStudies.findIndex((c) => c.slug === slug);
-  if (idx < 0) return <NotFound />;
-  const c = caseStudies[idx];
-  const next = caseStudies[(idx + 1) % caseStudies.length];
-  const concept = c.kind === 'concept';
+  const { pathname } = useLocation();
+  const c = caseStudies.find((x) => x.slug === slug);
+  if (!c) return <NotFound />;
+  if (!pathname.startsWith(caseHref(c))) return <Navigate to={caseHref(c)} replace />;
+  const concept = isProject(c);
+  const group = concept ? projectCases : workCases;
+  const next = group[(group.indexOf(c) + 1) % group.length];
   const links = [...(c.link ? [{ label: 'Visit site', href: c.link }] : []), ...(c.links ?? [])];
 
   return (
     <PageTransition>
       <article>
         <header className="page pt-10 sm:pt-14">
-          <Link to="/work" className="label inline-flex items-center gap-2 hover:text-ink"><ArrowLeft className="h-3.5 w-3.5" />All work</Link>
+          <Link to={concept ? '/projects' : '/work'} className="label inline-flex items-center gap-2 hover:text-ink"><ArrowLeft className="h-3.5 w-3.5" />{concept ? 'All projects' : 'All work'}</Link>
           <Reveal>
             <h1 className="display mt-8 max-w-4xl text-5xl sm:text-7xl">{c.title}</h1>
             <p className="mt-5 max-w-2xl text-lg text-muted">{c.oneLiner}</p>
@@ -190,9 +195,9 @@ export function CaseStudyPage() {
         </div>
 
         <section className="page mt-24">
-          <Link to={`/work/${next.slug}`} className="group flex items-center justify-between gap-6 border-y border-line py-10">
+          <Link to={caseHref(next)} className="group flex items-center justify-between gap-6 border-y border-line py-10">
             <div>
-              <p className="label">Next case</p>
+              <p className="label">{concept ? 'Next project' : 'Next case'}</p>
               <p className="mt-2 font-serif text-3xl transition-colors group-hover:text-olive sm:text-5xl">{next.title}</p>
             </div>
             <ArrowRight className="h-8 w-8 shrink-0 transition-transform group-hover:translate-x-2" />

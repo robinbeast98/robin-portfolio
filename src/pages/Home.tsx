@@ -2,12 +2,38 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText } from 'lucide-react';
-import { caseStudies, ironman, metrics, playbook, profile } from '@/data/profile';
+import { caseHref, ironman, metrics, playbook, profile, projectCases, workCases, type CaseStudy } from '@/data/profile';
 import { ArrowLink, PageTransition, Reveal, SectionMark } from '@/components/ui';
+
+function CaseCards({ list }: { list: CaseStudy[] }) {
+  return (
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {list.map((c, i) => (
+              <Reveal key={c.slug} delay={i * 0.08}>
+                <Link to={caseHref(c)} className="card group flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink">
+                  <div className="flex items-center justify-between">
+                    <span className="label">{c.org.split(' ·')[0].split(' (')[0]} · {c.period.split(' ·')[0].split(' – ')[0]}</span>
+                    <span className={`h-2 w-2 rounded-full ${c.accent === 'olive' ? 'bg-olive' : 'bg-marigold'}`} />
+                  </div>
+                  <h3 className="mt-8 font-serif text-[1.9rem] leading-[1.05]">{c.title}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{c.oneLiner}</p>
+                  <div className="mt-6 flex items-end justify-between border-t border-line pt-4">
+                    <div>
+                      <p className="font-serif text-2xl">{c.metrics[0].value}</p>
+                      <p className="text-xs text-muted">{c.metrics[0].label}</p>
+                    </div>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+  );
+}
 
 /** The hero's signature: a product brief that cycles through Robin's work. */
 function LiveBrief() {
-  const briefs = caseStudies.filter((c) => c.kind !== 'concept').slice(0, 3);
+  const briefs = workCases.slice(0, 3);
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -49,7 +75,7 @@ function LiveBrief() {
               <p className="font-serif text-4xl leading-none text-olive">{c.metrics[0].value}</p>
               <p className="mt-1 text-xs text-muted">{c.metrics[0].label}</p>
             </div>
-            <ArrowLink to={`/work/${c.slug}`}>Read the case</ArrowLink>
+            <ArrowLink to={caseHref(c)}>Read the case</ArrowLink>
           </div>
         </motion.div>
       </AnimatePresence>
@@ -102,33 +128,21 @@ export default function Home() {
       {/* Recent work */}
       <section className="page mt-24" data-ai-section="featured">
         <SectionMark n="01">Recent work</SectionMark>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {caseStudies.slice(0, 3).map((c, i) => (
-            <Reveal key={c.slug} delay={i * 0.08}>
-              <Link to={`/work/${c.slug}`} className="card group flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink">
-                <div className="flex items-center justify-between">
-                  <span className="label">{c.org.split(' ·')[0].split(' (')[0]} · {c.period.split(' ·')[0].split(' – ')[0]}</span>
-                  <span className={`h-2 w-2 rounded-full ${c.accent === 'olive' ? 'bg-olive' : 'bg-marigold'}`} />
-                </div>
-                <h3 className="mt-8 font-serif text-[1.9rem] leading-[1.05]">{c.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{c.oneLiner}</p>
-                <div className="mt-6 flex items-end justify-between border-t border-line pt-4">
-                  <div>
-                    <p className="font-serif text-2xl">{c.metrics[0].value}</p>
-                    <p className="text-xs text-muted">{c.metrics[0].label}</p>
-                  </div>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <CaseCards list={workCases.slice(0, 3)} />
         <div className="mt-6"><ArrowLink to="/work">All case studies</ArrowLink></div>
+      </section>
+
+      {/* Projects */}
+      <section className="page mt-24" data-ai-section="projects-teaser">
+        <SectionMark n="02">Projects</SectionMark>
+        <p className="mt-4 max-w-2xl text-sm text-muted">PRDs, prototypes and a pre-launch startup from 2026.</p>
+        <CaseCards list={projectCases} />
+        <div className="mt-6"><ArrowLink to="/projects">All projects</ArrowLink></div>
       </section>
 
       {/* Operating system */}
       <section className="page mt-24" data-ai-section="operating-system">
-        <SectionMark n="02">How I work</SectionMark>
+        <SectionMark n="03">How I work</SectionMark>
         <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <Reveal>
             <h2 className="display text-4xl sm:text-5xl">Recon first. <em className="text-olive">Then</em> roadmap.</h2>

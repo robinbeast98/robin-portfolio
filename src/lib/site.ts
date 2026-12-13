@@ -1,4 +1,4 @@
-import { caseStudies, journey, principles, skills, tools, profile } from '@/data/profile';
+import { caseHref, caseStudies, hrefForSlug, isProject, journey, principles, skills, tools, profile } from '@/data/profile';
 
 /** Every page (and its highlightable sections) - shared by search and the assistant. */
 export interface SitePage {
@@ -8,11 +8,12 @@ export interface SitePage {
 }
 
 export const SITE_PAGES: SitePage[] = [
-  { path: '/', title: 'Home', sections: ['numbers', 'featured', 'operating-system', 'story-teaser'] },
-  { path: '/work', title: 'Work: product case studies', sections: ['cases'] },
+  { path: '/', title: 'Home', sections: ['numbers', 'featured', 'projects-teaser', 'operating-system', 'story-teaser'] },
+  { path: '/work', title: 'Work: shipped products', sections: ['cases'] },
+  { path: '/projects', title: 'Projects: PRDs, prototypes and MockMate', sections: ['projects'] },
   ...caseStudies.map((c) => ({
-    path: `/work/${c.slug}`,
-    title: `Case study: ${c.title}`,
+    path: caseHref(c),
+    title: `${isProject(c) ? 'Project' : 'Case study'}: ${c.title}`,
     sections: ['metrics', 'problem', 'discovery', 'decisions', 'outcomes'],
   })),
   { path: '/how-i-work', title: 'How I work: product playbook', sections: ['principles', 'playbook', 'toolkit'] },
@@ -37,6 +38,7 @@ export function buildSearchIndex(): SearchItem[] {
   const items: SearchItem[] = [
     { id: 'p-home', title: 'Home', hint: 'Start here', group: 'Pages', path: '/', keywords: 'home start overview' },
     { id: 'p-work', title: 'Work', hint: 'Product case studies', group: 'Pages', path: '/work', keywords: 'work projects case studies products portfolio' },
+    { id: 'p-projects', title: 'Projects', hint: 'PRDs, prototypes, MockMate', group: 'Pages', path: '/projects', keywords: 'projects prd prototype case study mockmate whoop zepto startup' },
     { id: 'p-how', title: 'How I work', hint: 'Principles & playbook', group: 'Pages', path: '/how-i-work', keywords: 'process playbook principles framework discovery prd roadmap' },
     { id: 'p-journey', title: 'Journey', hint: 'Army → founder → PM', group: 'Pages', path: '/journey', keywords: 'experience career timeline education resume cv' },
     { id: 'p-story', title: 'Story', hint: 'Soldier to Ironman', group: 'Pages', path: '/story', keywords: 'story ironman triathlon army personal about life' },
@@ -52,12 +54,12 @@ export function buildSearchIndex(): SearchItem[] {
       title: c.title,
       hint: `${c.org.split(' (')[0]} · ${c.metrics[0].value} ${c.metrics[0].label}`,
       group: 'Case studies',
-      path: `/work/${c.slug}`,
+      path: caseHref(c),
       keywords: [c.org, c.role, c.oneLiner, c.problem, ...c.tags, ...c.metrics.map((m) => m.label), ...c.outcomes].join(' ').toLowerCase(),
     }),
   );
   journey.forEach((j, i) =>
-    items.push({ id: `j-${i}`, title: `${j.title} · ${j.org}`, hint: j.period, group: 'Journey', path: j.slug ? `/work/${j.slug}` : '/journey', keywords: `${j.title} ${j.org} ${j.note}`.toLowerCase() }),
+    items.push({ id: `j-${i}`, title: `${j.title} · ${j.org}`, hint: j.period, group: 'Journey', path: j.slug ? hrefForSlug(j.slug) : '/journey', keywords: `${j.title} ${j.org} ${j.note}`.toLowerCase() }),
   );
   principles.forEach((p) =>
     items.push({ id: `pr-${p.n}`, title: p.title, hint: 'Principle', group: 'How I work', path: '/how-i-work', keywords: p.body.toLowerCase() }),

@@ -8,6 +8,7 @@ import { Assistant } from '@/components/Assistant';
 import Home from '@/pages/Home';
 
 const Work = lazy(() => import('@/pages/Work').then((m) => ({ default: m.Work })));
+const Projects = lazy(() => import('@/pages/Work').then((m) => ({ default: m.Projects })));
 const CaseStudyPage = lazy(() => import('@/pages/Work').then((m) => ({ default: m.CaseStudyPage })));
 const HowIWork = lazy(() => import('@/pages/HowIWork'));
 const Journey = lazy(() => import('@/pages/Journey'));
@@ -18,6 +19,7 @@ const NotFound = lazy(() => import('@/pages/NotFound'));
 const TITLES: Record<string, string> = {
   '/': 'Robin Bisht · Product Manager',
   '/work': 'Work · Robin Bisht',
+  '/projects': 'Projects · Robin Bisht',
   '/how-i-work': 'How I work · Robin Bisht',
   '/journey': 'Journey · Robin Bisht',
   '/story': 'Story: soldier to Ironman · Robin Bisht',
@@ -31,7 +33,7 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = TITLES[location.pathname] ?? (location.pathname.startsWith('/work/') ? 'Case study · Robin Bisht' : 'Robin Bisht');
+    document.title = TITLES[location.pathname] ?? (/^\/(work|projects)\//.test(location.pathname) ? 'Case study · Robin Bisht' : 'Robin Bisht');
   }, [location.pathname]);
 
   return (
@@ -45,6 +47,8 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/work" element={<Work />} />
               <Route path="/work/:slug" element={<CaseStudyPage />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/projects/:slug" element={<CaseStudyPage />} />
               <Route path="/how-i-work" element={<HowIWork />} />
               <Route path="/journey" element={<Journey />} />
               <Route path="/story" element={<Story />} />

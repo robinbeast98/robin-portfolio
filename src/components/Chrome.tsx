@@ -5,6 +5,7 @@ import { useTheme } from '@/lib/theme';
 
 const LINKS = [
   { to: '/work', label: 'Work' },
+  { to: '/projects', label: 'Projects' },
   { to: '/how-i-work', label: 'How I work' },
   { to: '/journey', label: 'Journey' },
   { to: '/story', label: 'Story' },

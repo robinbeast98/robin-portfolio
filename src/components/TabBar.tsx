@@ -1,12 +1,12 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Briefcase, Compass, Flag, Home, Mail } from 'lucide-react';
+import { Briefcase, Flag, FlaskConical, Home, Mail } from 'lucide-react';
 import { haptic, platform } from '@/lib/platform';
 
 const TABS = [
   { to: '/', label: 'Home', icon: Home },
   { to: '/work', label: 'Work', icon: Briefcase },
-  { to: '/how-i-work', label: 'Method', icon: Compass },
+  { to: '/projects', label: 'Projects', icon: FlaskConical },
   { to: '/story', label: 'Story', icon: Flag },
   { to: '/contact', label: 'Contact', icon: Mail },
 ];

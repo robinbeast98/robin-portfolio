@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText } from 'lucide-react';
-import { education, journey, profile } from '@/data/profile';
+import { education, journey, profile, hrefForSlug } from '@/data/profile';
 import { PageIntro, PageTransition, Reveal, SectionMark } from '@/components/ui';
 
 export default function Journey() {
@@ -21,7 +21,7 @@ export default function Journey() {
                 <h2 className="font-serif text-3xl">{j.title}</h2>
                 <p className="mt-1 text-sm font-medium text-olive">{j.org}</p>
                 <p className="mt-3 max-w-2xl leading-relaxed text-muted">{j.note}</p>
-                {j.slug && <Link to={`/work/${j.slug}`} className="mt-3 inline-flex items-center gap-1 text-sm hover:underline">Case study <ArrowRight className="h-3.5 w-3.5" /></Link>}
+                {j.slug && <Link to={hrefForSlug(j.slug)} className="mt-3 inline-flex items-center gap-1 text-sm hover:underline">Case study <ArrowRight className="h-3.5 w-3.5" /></Link>}
               </li>
             </Reveal>
           ))}
